@@ -29,8 +29,8 @@ const geometryDomo = new THREE.SphereGeometry(2, 32, 32, 0, Math.PI * 2, 0, Math
 const materialDomo = new THREE.MeshStandardMaterial({ color: "#c0c0c0", side: THREE.DoubleSide });
 const Domo = new THREE.Mesh(geometryDomo, materialDomo);
 scene.add(Domo);
-Domo.position.x = 4;
-Domo.position.z = -2;
+Domo.position.x = 5
+Domo.position.z = -2
 Domo.rotation.x = 0;
 
 // CREACION DE DOMO (BASICO)pt.2
@@ -38,7 +38,7 @@ const geometryDomo1 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Mat
 const materialDomo1 = new THREE.MeshStandardMaterial({ color: "#c0c0c0", side: THREE.DoubleSide });
 const Domo1 = new THREE.Mesh(geometryDomo1, materialDomo1);
 scene.add(Domo1);
-Domo1.position.x = 5.2;
+Domo1.position.x = 6.2;
 Domo1.position.z = -3.5;
 
 // CREACION DE DOMO (BASICO)pt.3
@@ -46,7 +46,7 @@ const geometryDomo2 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Mat
 const materialDomo2 = new THREE.MeshStandardMaterial({ color: "#c0c0c0", side: THREE.DoubleSide });
 const Domo2 = new THREE.Mesh(geometryDomo2, materialDomo2);
 scene.add(Domo2);
-Domo2.position.x = 2.8;
+Domo2.position.x = 3.8;
 Domo2.position.z = -3.5;
 
 // CREACION DE DOMO (BASICO)pt.4
@@ -54,7 +54,7 @@ const geometryDomo3 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Mat
 const materialDomo3 = new THREE.MeshStandardMaterial({ color: "#c0c0c0", side: THREE.DoubleSide });
 const Domo3 = new THREE.Mesh(geometryDomo3, materialDomo3);
 scene.add(Domo3);
-Domo3.position.x = 5.2;
+Domo3.position.x = 6.2;
 Domo3.position.z = -0.8;
 
 // CREACION DE DOMO (BASICO)pt.5
@@ -62,7 +62,7 @@ const geometryDomo4 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Mat
 const materialDomo4 = new THREE.MeshStandardMaterial({ color: "#c0c0c0", side: THREE.DoubleSide });
 const Domo4 = new THREE.Mesh(geometryDomo4, materialDomo4);
 scene.add(Domo4);
-Domo4.position.x = 2.8;
+Domo4.position.x = 3.8;
 Domo4.position.z = -0.8;
 
 // CREACIÓN DE MONTAÑAS
@@ -71,11 +71,11 @@ Domo4.position.z = -0.8;
 //CREACION ZONA MONTAÑOSA CERCA DEL DOMO
 
 // BARRIL SEVS
-const sevsbarrGeometry = new THREE.CylinderGeometry(1, 1, 5, 32, 1, false);
+const sevsbarrGeometry = new THREE.CylinderGeometry(1.4, 1.4, 5, 32, 1, false);
 const sevsbarrMaterial = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
 const sevsbarr = new THREE.Mesh(sevsbarrGeometry, sevsbarrMaterial);
 sevsbarr.rotation.z = Math.PI / 2;
-sevsbarr.position.set(3.5, 1, 5);
+sevsbarr.position.set(3.5, 1.3, 5);
 scene.add(sevsbarr);
 
 // CONNE1
@@ -184,6 +184,14 @@ const conne8 = new THREE.Mesh(conne8Geometry, conne8Material);
 conne8.rotation.x = Math.PI / 2; 
 conne8.position.set(-6, 0.7, -5.5); 
 scene.add(conne8);
+
+// CONNE9
+const conne9Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const conne9Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne9 = new THREE.Mesh(conne9Geometry, conne9Material);
+conne9.rotation.x = Math.PI / 2; 
+conne9.position.set(1.5, 1, 3.75); 
+scene.add(conne9);
 
 // Crear el suelo
 const geometrySuelo = new THREE.PlaneGeometry(20, 20);
