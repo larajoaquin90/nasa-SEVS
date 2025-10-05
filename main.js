@@ -120,7 +120,7 @@ const cubo = new THREE.Mesh(geometryCubo, materialCubo);
 cubo.position.set(-5, 1, 2); 
 scene.add(cubo);
 
-//
+
 
 
 
