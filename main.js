@@ -8,7 +8,7 @@ scene.background = new THREE.Color("white");
 const camera = new THREE.PerspectiveCamera(
   75, window.innerWidth / window.innerHeight, 0.1, 1000
 );
-camera.position.set(0, 10, 0);
+camera.position.set(12, 10, 0);
 camera.lookAt(0, 0, 0);
 
 // CREACIÓN DE RENDERIZADOR
@@ -65,16 +65,12 @@ scene.add(Domo4);
 Domo4.position.x = 2.8;
 Domo4.position.z = -0.8;
 
-// CREACIÓN DE ROCAS
-//const rockGeometry = new THREE.SphereGeometry(0.1, 8, 8);
-//const rockMaterial = new THREE.MeshStandardMaterial({ color: "#8b0000" });
-
 // CREACIÓN DE MONTAÑAS
 //const mountainGeometry = new THREE.ConeGeometry(2, 1, 4);
 //const mountainMaterial = new THREE.MeshStandardMaterial({ color: "#8b0000" });
 //CREACION ZONA MONTAÑOSA CERCA DEL DOMO
 
-//BARRIL SEVS
+// BARRIL SEVS
 const sevsbarrGeometry = new THREE.CylinderGeometry(1, 1, 5, 32, 1, false);
 const sevsbarrMaterial = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
 const sevsbarr = new THREE.Mesh(sevsbarrGeometry, sevsbarrMaterial);
@@ -82,54 +78,115 @@ sevsbarr.rotation.z = Math.PI / 2;
 sevsbarr.position.set(3.5, 1, 5);
 scene.add(sevsbarr);
 
-//CONNE1
+// CONNE1
 const conne1Geometry = new THREE.CylinderGeometry(0.3, 0.3, 5.5, 32, 1, false);
 const conne1Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
 const conne1 = new THREE.Mesh(conne1Geometry, conne1Material);
-conne1.rotation.z = Math.PI / 2;
-conne1.position.set(-1.5, 1, 5.5);
+conne1.rotation.z = Math.PI / 2; 
+conne1.position.set(-1.5, 1, 5.5); 
 scene.add(conne1);
 
-//JOINT1
-const jointGeometry = new THREE.SphereGeometry(0.3, 32, 32);
-const jointMaterial = new THREE.MeshStandardMaterial({ color: "black" });
-jointGeometry.scale(3.5, 1, 1)
-const joint = new THREE.Mesh(jointGeometry, jointMaterial);
-joint.position.set(-4.3, 1, 5.5); // Posición entre los dos cilindros
-scene.add(joint);
-
-//CONNE2
+// CONNE2
 const conne2Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
 const conne2Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
 const conne2 = new THREE.Mesh(conne2Geometry, conne2Material);
-conne2.rotation.x = Math.PI / 2;
-conne2.position.set(-5, 1, 4);
+conne2.position.set(-4.1, 2.4, 5.6); 
 scene.add(conne2);
 
+// CONNE4
+const conne4Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const conne4Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne4 = new THREE.Mesh(conne4Geometry, conne4Material);
+conne4.rotation.z = Math.PI / 2; 
+conne4.position.set(-4.9, 4, 5.5); 
+scene.add(conne4)
+
 //MAQUINA CHAR
-const macharGeometry = new THREE.CylinderGeometry(0.5, 1, 1.5, 32, 1, false);
+const macharGeometry = new THREE.CylinderGeometry(0.3, .9, 1.2, 32, 1, false);
 const macharMaterial = new THREE.MeshStandardMaterial({ color: "blue", metalness: 0.3, roughness: 0.7 });
 const machar = new THREE.Mesh(macharGeometry, macharMaterial);
-machar.rotation.x = -Math.PI / 2;
-machar.position.set(-5, 1, 0.5);
+machar.position.set(-6.1, 2.6, 5.7); 
+machar.rotation.x = -Math.PI ; 
 scene.add(machar);
 
 const geometryCubo = new THREE.BoxGeometry(1.4, 1.4, 1.4);
 const materialCubo = new THREE.MeshStandardMaterial({ color: "blue" });
 const cubo = new THREE.Mesh(geometryCubo, materialCubo);
-cubo.position.set(-5, 1, 2); 
-scene.add(cubo);
+cubo.position.set(-6, 3.9, 5.7); 
+scene.add(cubo)
 
+const geometryPlatChat = new THREE.BoxGeometry(1, 0.4, 5);
+const materialPlatChat = new THREE.MeshStandardMaterial({ color: "gris" });
+const PlatChat = new THREE.Mesh(geometryPlatChat, materialPlatChat);
+PlatChat.position.set(-6, 0.7, 6.5); 
+scene.add(PlatChat)
 
+// CREACIÓN DE ROCAS
 
+// CONNE3
+const conne3Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const conne3Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne3 = new THREE.Mesh(conne3Geometry, conne3Material);
+conne3.rotation.x = Math.PI / 2; // Elimina esta línea para que quede parado
+conne3.position.set(-6, 3.9, 4); // Ajusta la altura (y)
+scene.add(conne3);
 
+//DIVISION OF THE CHAR - ACEITE PIROLITICO
+const geometrydiv = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+const materialdiv = new THREE.MeshStandardMaterial({ color: "blue", side: THREE.DoubleSide });
+const div = new THREE.Mesh(geometrydiv, materialdiv);
+div.position.set(-6, 3.2, 1.6); 
+scene.add(div);
 
+// CONNE5
+const conne5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
+const conne5Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne5 = new THREE.Mesh(conne5Geometry, conne5Material);
+conne5.rotation.x = Math.PI / 2; 
+conne5.rotation.z = Math.PI / 2; 
+conne5.position.set(-3.5, 3.5, 1.75); 
+scene.add(conne5);
 
+// CONNE6
+const conne6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
+const conne6Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne6 = new THREE.Mesh(conne6Geometry, conne6Material);
+conne6.rotation.x = Math.PI / 2; 
+conne6.position.set(-6, 3.9, -1.3); 
+scene.add(conne6);
 
+// GAS BARREL
+const gasGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const gasMaterial = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const gas = new THREE.Mesh(gasGeometry, gasMaterial);
+gas.position.set(1, 1, 1.75);
+scene.add(gas);
 
+// CONNE7
+const conne7Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
+const conne7Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne7 = new THREE.Mesh(conne7Geometry, conne7Material);
+conne7.rotation.x = Math.PI / 2; 
+conne7.position.set(-6, 3.9, -1.3); 
+scene.add(conne7);
+
+// PYPO OIL BARREL
+const pypoGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const pypoMaterial = new THREE.MeshStandardMaterial({ color: "#ffff00", metalness: 0.3, roughness: 0.7 });
+const pypo = new THREE.Mesh(pypoGeometry, pypoMaterial);
+pypo.position.set(-6, 1, -4.3);
+scene.add(pypo);
+
+// CONNE8
+const conne8Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const conne8Material = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const conne8 = new THREE.Mesh(conne8Geometry, conne8Material);
+conne8.rotation.x = Math.PI / 2; 
+conne8.position.set(-6, 0.7, -5.5); 
+scene.add(conne8);
 
 // Crear el suelo
-const geometrySuelo = new THREE.PlaneGeometry(15, 15);
+const geometrySuelo = new THREE.PlaneGeometry(20, 20);
 const materialSuelo = new THREE.MeshStandardMaterial({ color: "#8b0000" });
 const suelo = new THREE.Mesh(geometrySuelo, materialSuelo);
 suelo.rotation.x = -Math.PI / 2;
