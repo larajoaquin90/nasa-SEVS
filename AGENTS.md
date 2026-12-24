@@ -3,15 +3,15 @@
 ## Project structure
 
 - The application is a browser-based Three.js scene. `index.html` is the page entry point and loads the root `main.js` as an ES module.
-- `main.js` currently imports Three.js 0.164.1 from unpkg and builds the scene, render loop, and window-resize behavior.
-- `useful/` contains a separate package manifest and helper file. Do not assume it is the application's root or that its dependencies and scripts apply to root files; inspect it before relying on it.
+- `main.js` currently imports Three.js from unpkg and builds the scene, render loop, and window-resize behavior.
+- `useful/` contains a separate package manifest and helper file. It is not the application's root or that its dependencies and scripts apply to root files; inspect it before relying on it.
 
 ## Change guidelines
 
 - Keep changes focused and preserve the existing scene and browser behavior unless the task requests otherwise.
-- Follow the existing JavaScript style and naming in the file being edited. Preserve the existing browser ES-module setup; do not introduce a build system or change the Three.js source/version without a clear need.
+- Follow the existing JavaScript style and naming in the file being edited. Preserve the existing browser setup; do not introduce a build system or change the Three.js source/version without a clear need.
 - When changing the scene, reuse existing Three.js objects and patterns where practical, and ensure new objects are added to the scene and positioned intentionally.
-- Keep comments consistent with nearby code; much of the scene's existing commentary is in Spanish.
+- Do not introduce new commentary, and when commiting new changes into Github, ask me if I want to add comments to any change made to any file inside the directory.
 
 ## Validation
 
