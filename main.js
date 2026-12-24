@@ -8,7 +8,7 @@ scene.background = new THREE.Color("white");
 const camera = new THREE.PerspectiveCamera(
   75, window.innerWidth / window.innerHeight, 0.1, 1000
 );
-camera.position.set(14, 12, 0);
+camera.position.set(20, 30, 20);
 camera.lookAt(0, 0, 0);
 
 // CREACIÓN DE RENDERIZADOR
