@@ -180,6 +180,167 @@ conne9.rotation.x = Math.PI / 2;
 conne9.position.set(1.5, 1, 3.75); 
 scene.add(conne9);
 
+const marsHouse = new THREE.Group();
+const houseWallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75", roughness: 0.9 });
+const houseRoofMaterial = new THREE.MeshStandardMaterial({ color: "#a9573e", roughness: 0.85 });
+const houseLockMaterial = new THREE.MeshStandardMaterial({ color: "#83513f", metalness: 0.15, roughness: 0.75 });
+const houseWindowMaterial = new THREE.MeshStandardMaterial({ color: "#55a9ba", emissive: "#18343a", metalness: 0.2, roughness: 0.35, side: THREE.DoubleSide });
+const houseBody = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.05, 1.8, 12), houseWallMaterial);
+houseBody.position.y = 1.1;
+marsHouse.add(houseBody);
+
+const houseRoof = new THREE.Mesh(
+  new THREE.SphereGeometry(1.8, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
+  houseRoofMaterial
+);
+houseRoof.position.y = 2;
+marsHouse.add(houseRoof);
+
+const houseRing = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.09, 6, 16), houseLockMaterial);
+houseRing.rotation.x = Math.PI / 2;
+houseRing.position.y = 1.9;
+marsHouse.add(houseRing);
+
+const houseAirlock = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.3, 10), houseLockMaterial);
+houseAirlock.rotation.z = Math.PI / 2;
+houseAirlock.position.set(2.15, 0.75, 0);
+marsHouse.add(houseAirlock);
+
+const houseDoor = new THREE.Mesh(new THREE.CircleGeometry(0.43, 16), houseRoofMaterial);
+houseDoor.rotation.y = Math.PI / 2;
+houseDoor.position.set(2.82, 0.75, 0);
+marsHouse.add(houseDoor);
+
+const houseWindow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), houseWindowMaterial);
+houseWindow.rotation.y = Math.PI / 2;
+houseWindow.position.set(1.82, 2.05, 0);
+marsHouse.add(houseWindow);
+
+const houseAntenna = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.035, 0.05, 1.1, 6),
+  houseLockMaterial
+);
+houseAntenna.position.set(-0.45, 3.35, 0);
+marsHouse.add(houseAntenna);
+
+const antennaTip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), houseWindowMaterial);
+antennaTip.position.set(-0.45, 3.95, 0);
+marsHouse.add(antennaTip);
+marsHouse.position.set(9, 0, -6.5);
+scene.add(marsHouse);
+
+const rocket = new THREE.Group();
+const rocketBodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.12, roughness: 0.5 });
+const rocketRedMaterial = new THREE.MeshStandardMaterial({ color: "#c63832", metalness: 0.12, roughness: 0.55 });
+const rocketWindowMaterial = new THREE.MeshStandardMaterial({ color: "#244a70", metalness: 0.35, roughness: 0.3 });
+const rocketEngineMaterial = new THREE.MeshStandardMaterial({ color: "#555b60", metalness: 0.65, roughness: 0.4 });
+const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 4.2, 16), rocketBodyMaterial);
+rocketBody.position.y = 2.8;
+rocket.add(rocketBody);
+
+const rocketNose = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.7, 16), rocketRedMaterial);
+rocketNose.position.y = 5.75;
+rocket.add(rocketNose);
+
+const rocketStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.59, 0.59, 0.42, 16), rocketRedMaterial);
+rocketStripe.position.y = 1.55;
+rocket.add(rocketStripe);
+
+const rocketEngine = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.48, 0.65, 12), rocketEngineMaterial);
+rocketEngine.position.y = 0.6;
+rocket.add(rocketEngine);
+
+const rocketFinShape = new THREE.Shape();
+rocketFinShape.moveTo(0.48, -0.55);
+rocketFinShape.lineTo(1.08, -1.65);
+rocketFinShape.lineTo(0.48, -1.65);
+rocketFinShape.closePath();
+const rocketFinGeometry = new THREE.ExtrudeGeometry(rocketFinShape, { depth: 0.12, bevelEnabled: false });
+
+for (let index = 0; index < 3; index += 1) {
+  const rocketFin = new THREE.Mesh(rocketFinGeometry, rocketRedMaterial);
+  rocketFin.position.y = 1.45;
+  rocketFin.rotation.y = (index * Math.PI * 2) / 3;
+  rocket.add(rocketFin);
+}
+
+for (const height of [3.25, 4.05]) {
+  const rocketWindow = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), rocketWindowMaterial);
+  rocketWindow.scale.set(0.12, 1, 1);
+  rocketWindow.position.set(0.59, height, 0);
+  rocket.add(rocketWindow);
+}
+
+rocket.position.set(-6.8, 0, 7.8);
+scene.add(rocket);
+
+const figures = new THREE.Group();
+const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight);
+
+for (const figure of figureObjects) {
+  scene.remove(figure);
+  figures.add(figure);
+}
+
+figures.scale.setScalar(3);
+scene.add(figures);
+
+figures.updateMatrixWorld(true);
+const figureBounds = new THREE.Box3().setFromObject(figures);
+const figureCenter = figureBounds.getCenter(new THREE.Vector3());
+const figureCorners = [];
+const cameraDirection = new THREE.Vector3(0.6, 2, 0).normalize(); // change of pov on x, y, z
+
+for (const figure of figureObjects) {
+  const meshBounds = new THREE.Box3().setFromObject(figure);
+
+  for (let x = 0; x <= 1; x += 1) {
+    for (let y = 0; y <= 1; y += 1) {
+      for (let z = 0; z <= 1; z += 1) {
+        figureCorners.push(new THREE.Vector3(
+          x === 0 ? meshBounds.min.x : meshBounds.max.x,
+          y === 0 ? meshBounds.min.y : meshBounds.max.y,
+          z === 0 ? meshBounds.min.z : meshBounds.max.z
+        ));
+      }
+    }
+  }
+}
+
+function frameFigures() {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+
+  let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1;
+  let farthestDistance = closestDistance * 20;
+
+  for (let iteration = 0; iteration < 24; iteration += 1) {
+    const distance = (closestDistance + farthestDistance) / 2;
+    camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
+    camera.lookAt(figureCenter);
+    camera.updateMatrixWorld();
+
+    const projectedExtent = Math.max(
+      ...figureCorners.map((corner) => {
+        const projectedCorner = corner.clone().project(camera);
+        return Math.max(Math.abs(projectedCorner.x), Math.abs(projectedCorner.y));
+      })
+    );
+
+    if (projectedExtent > 0.5) { // upper distance controller
+      closestDistance = distance;
+    } else {
+      farthestDistance = distance;
+    }
+  }
+
+  camera.position.copy(figureCenter).addScaledVector(cameraDirection, farthestDistance);
+  camera.lookAt(figureCenter);
+  camera.updateMatrixWorld();
+}
+
+frameFigures();
+
 const craters = Array.from({ length: 24 }, (_, index) => {
   const angle = index * 2.399963229728653;
   const radius = 9.5 + Math.sqrt(index / 23) * 24;
@@ -225,12 +386,12 @@ scene.add(suelo);
 const rockGeometry = new THREE.IcosahedronGeometry(1, 0);
 const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
 
-for (let index = 0; index < 28; index += 1) {
+for (let index = 0; index < 84; index += 1) {
   const angle = index * 2.399963229728653;
-  const radius = 13 + (index % 9) * 2.7;
+  const radius = 14 + Math.sqrt(index / 83) * 25;
   const x = Math.cos(angle) * radius;
   const z = Math.sin(angle) * radius;
-  const size = 0.35 + (index % 4) * 0.12;
+  const size = 0.16 + (index % 4) * 0.06;
   const rock = new THREE.Mesh(rockGeometry, rockMaterials[index % rockMaterials.length]);
   rock.scale.set(size, size * (0.65 + (index % 3) * 0.12), size * (0.8 + (index % 2) * 0.2));
   rock.position.set(x, getTerrainHeight(x, z) + size * 0.35, z);
@@ -245,7 +406,6 @@ function animate() {
 animate();
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  frameFigures();
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
