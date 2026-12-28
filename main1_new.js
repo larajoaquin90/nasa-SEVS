@@ -1,27 +1,43 @@
 import * as THREE from 'https://unpkg.com/three@0.164.1/build/three.module.js';
 
+// bkg scene config (geometry, material, gradient, colors, etc.)
+
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#c88770"); 
+scene.background = new THREE.Color("#c88770"); // general bkg color
 
-const skyGeometry = new THREE.SphereGeometry(150, 32, 24);
-const skyPositions = skyGeometry.attributes.position;
-const skyColors = [];
-const horizonColor = new THREE.Color("#e2ad83");
-const zenithColor = new THREE.Color("#8f514d");
+const skyGeometry = new THREE.SphereGeometry(150, 32, 24); // radius, width, height segments of bkg scene
+const skyPositions = skyGeometry.attributes.position; 
+const skyColors = []; 
+const bkgUpperColor = new THREE.Color("#e2ad83"); // upper gradient bkg color
+const bkgDownColor = new THREE.Color("#8f514d"); // lower gradient bkg color
 
-for (let index = 0; index < skyPositions.count; index += 1) {
-  const gradient = THREE.MathUtils.smoothstep(skyPositions.getY(index) / 150, -0.15, 0.9);
-  const skyColor = horizonColor.clone().lerp(zenithColor, gradient);
-  skyColors.push(skyColor.r, skyColor.g, skyColor.b);
+for (let index = 0; index < skyPositions.count; index += 1) { 
+  const gradient = THREE.MathUtils.smoothstep(skyPositions.getY(index) / 150, -0.5, 1); // x, min, max of the vertex bkg config
+  const skyColor = bkgUpperColor.clone().lerp(bkgDownColor, gradient);
+  skyColors.push(skyColor.r, skyColor.g, skyColor.b); // rgb skyColors as an array
 }
 
-skyGeometry.setAttribute("color", new THREE.Float32BufferAttribute(skyColors, 3));
-const skyMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false });
+skyGeometry.setAttribute("color", new THREE.Float32BufferAttribute(skyColors, 3)); // color atrribute for the sky geometry
+
+const skyMaterial = new THREE.MeshBasicMaterial({  // sky material config
+  vertexColors: true, 
+  side: THREE.BackSide, 
+  depthWrite: false 
+});
+
 const skyDome = new THREE.Mesh(skyGeometry, skyMaterial);
-scene.add(skyDome);
+scene.add(skyDome); // adding gradient (geometry and material) to the scene
+
+
+
+
+
+
+
+// camera & lights config (for new changes inspection)
 
 const camera = new THREE.PerspectiveCamera(
-  75, window.innerWidth / window.innerHeight, 0.1, 1000
+  65, window.innerWidth / window.innerHeight, 0.1, 1000 // ratio of the pov, cofig min, max of possible distance (avoid division by zero and clipping of the scene elements)
 );
 camera.position.set(20, 30, 20);
 camera.lookAt(0, 0, 0);
@@ -36,6 +52,15 @@ scene.add(ambientLight);
 const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
 directionalLight.position.set(5, 10, 7.5);
 scene.add(directionalLight);
+
+
+
+
+
+
+
+
+
 
 const geometryDomo = new THREE.SphereGeometry(2, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
 const materialDomo = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide });
@@ -289,7 +314,7 @@ figures.updateMatrixWorld(true);
 const figureBounds = new THREE.Box3().setFromObject(figures);
 const figureCenter = figureBounds.getCenter(new THREE.Vector3());
 const figureCorners = [];
-const cameraDirection = new THREE.Vector3(0.6, 2, 0).normalize(); // change of pov on x, y, z
+const cameraDirection = new THREE.Vector3(4, 2, 4).normalize(); // change of pov on x, y, z
 
 for (const figure of figureObjects) {
   const meshBounds = new THREE.Box3().setFromObject(figure);
