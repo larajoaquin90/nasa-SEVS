@@ -60,7 +60,7 @@ scene.add(directionalLight); // adding it to the scene
 
 
 
-// config of larger dome
+// larger dome config
 
 const geometryDomo = new THREE.SphereGeometry(2, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2); // geometry config of the dome
 const materialDomo = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -69,7 +69,7 @@ scene.add(Domo);
 Domo.position.x = 6;
 Domo.position.z = -4;
 
-// config of dome upper-right
+// upper-right dome config
 
 const geometryDomo1 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo1 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -78,7 +78,7 @@ scene.add(Domo1);
 Domo1.position.x = 7.2;
 Domo1.position.z = -5.5;
 
-// config of dome upper-left
+// upper-left dome config
 
 const geometryDomo2 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo2 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -87,7 +87,7 @@ scene.add(Domo2);
 Domo2.position.x = 4.8;
 Domo2.position.z = -5.5;
 
-// config of dome lower-right
+// lower-right dome config
 
 const geometryDomo3 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo3 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -96,7 +96,7 @@ scene.add(Domo3);
 Domo3.position.x = 7.2;
 Domo3.position.z = -2.8;
 
-// config of dome lower-left
+// lower-left dome config
 
 const geometryDomo4 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo4 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -108,10 +108,10 @@ Domo4.position.z = -2.8;
 
 
 
-// structure of the prototype
-// the structure is created from the dome to the other side of the prototype (intuitive (?) )
+// prototype structure
+// the structure is created from the dome to the other side of the prototype (intuitive?)
 
-// config of cilinder 1 (the material & color is for chemical-explanation purposes (?) )
+// cilinder 1 config (the material & color is for chemicals-explanation purposes?)
 
 const cilinder1Geometry = new THREE.CylinderGeometry(1.4, 1.4, 5, 32, 1, false);
 const cilinder1Material = new THREE.MeshStandardMaterial({ color: "#9ae522", metalness: 0.3, roughness: 0.7 });
@@ -120,7 +120,7 @@ cilinder1.rotation.z = Math.PI / 2;
 cilinder1.position.set(3.5, 1.3, 5);
 scene.add(cilinder1);
 
-// config of tube 1
+// tube 1 config
 
 const tube1Geometry = new THREE.CylinderGeometry(0.3, 0.3, 5.5, 32, 1, false);
 const tube1Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
@@ -129,7 +129,7 @@ tube1.rotation.z = Math.PI / 2;
 tube1.position.set(-1.5, 1, 5.5); 
 scene.add(tube1);
 
-// config of tube 2
+// tube 2 config
 
 const tube2Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
 const tube2Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
@@ -137,7 +137,7 @@ const tube2 = new THREE.Mesh(tube2Geometry, tube2Material);
 tube2.position.set(-4.1, 2.4, 5.6); 
 scene.add(tube2);
 
-// config of tube 3
+// tube 3 config
 
 const tube3Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
 const tube3Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
@@ -146,37 +146,47 @@ tube3.rotation.z = Math.PI / 2;
 tube3.position.set(-4.9, 4, 5.5); 
 scene.add(tube3)
 
-// config of the black thing (catalyst (?) )
+// black thing config (catalyst?)
 
-// base of the catalyst
+// base of the catalyst? config
 
 const baseCatalystGeometry = new THREE.CylinderGeometry(0.3, .9, 1.2, 32, 1, false);
 const baseCatalystMaterial = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
-const catalyst = new THREE.Mesh(baseCatalystGeometry, baseCatalystMaterial);
+const baseCatalyst = new THREE.Mesh(baseCatalystGeometry, baseCatalystMaterial);
 baseCatalyst.position.set(-6.1, 2.6, 5.7); 
 baseCatalyst.rotation.x = -Math.PI ; 
 scene.add(baseCatalyst);
 
-// upper side of the catalyst
+// upper side of the catalyst? config
 
-const geometryCubo = new THREE.BoxGeometry(1.4, 1.4, 1.4);
-const materialCubo = new THREE.MeshStandardMaterial({ color: "black" });
-const cubo = new THREE.Mesh(geometryCubo, materialCubo);
-cubo.position.set(-6, 3.9, 5.7); 
-scene.add(cubo)
+const upperCatalystGeometry = new THREE.BoxGeometry(1.4, 1.4, 1.4);
+const upperCatalystMaterial = new THREE.MeshStandardMaterial({ color: "black" });
+const upperCatalyst = new THREE.Mesh(upperCatalystGeometry, upperCatalystMaterial);
+upperCatalyst.position.set(-6, 3.9, 5.7); 
+scene.add(upperCatalyst)
 
-const geometryPlatChat = new THREE.BoxGeometry(1, 0.4, 5);
-const materialPlatChat = new THREE.MeshStandardMaterial({ color: "gris" });
-const PlatChat = new THREE.Mesh(geometryPlatChat, materialPlatChat);
-PlatChat.position.set(-6, 0.7, 6.5); 
-scene.add(PlatChat)
+// upper the catalyst? config
 
-const conne3Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne3Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne3 = new THREE.Mesh(conne3Geometry, conne3Material);
-conne3.rotation.x = Math.PI / 2; 
-conne3.position.set(-6, 3.9, 4); 
-scene.add(conne3);
+const underCatalystGeometry = new THREE.BoxGeometry(1, 0.4, 5);
+const underCatalystMaterial = new THREE.MeshStandardMaterial({ color: "gris" });
+const underCatalyst = new THREE.Mesh(underCatalystGeometry, underCatalystMaterial);
+underCatalyst.position.set(-6, 0.7, 6.5); 
+scene.add(underCatalyst)
+
+// tube 4 config
+
+const tube4Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const tube4Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube4 = new THREE.Mesh(tube4Geometry, tube4Material);
+tube4.rotation.x = Math.PI / 2; 
+tube4.position.set(-6, 3.9, 4); 
+scene.add(tube4);
+
+
+
+
+
+
 
 const geometrydiv = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
 const materialdiv = new THREE.MeshStandardMaterial({ color: "#83a7eb", side: THREE.DoubleSide });
