@@ -115,7 +115,6 @@ Domo4.position.z = -2.8;
 
 
 
-
 // prototype structure
 // the structure is created from the dome to the other side of the prototype (intuitive?)
 
@@ -240,6 +239,9 @@ scene.add(cilinder3);
 
 
 
+
+
+
 // mars house config
 
 // elements material config
@@ -318,6 +320,9 @@ scene.add(marsHouse);
 
 
 
+
+
+
 // rocket config
 
 // elements material config
@@ -377,6 +382,9 @@ for (const height of [3.25, 4]) {
 
 rocket.position.set(-6.8, 0, 7.8);
 scene.add(rocket);
+
+
+
 
 
 
@@ -476,9 +484,15 @@ function getTerrainHeight(x, z) {
 
 
 
+
+
+
+
+
+
+
+
 // suelo config
-
-
 
 const geometrySuelo = new THREE.PlaneGeometry(80, 80, 120, 120);
 const terrainPositions = geometrySuelo.attributes.position;
