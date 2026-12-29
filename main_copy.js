@@ -108,6 +108,9 @@ Domo4.position.z = -2.8;
 
 
 
+
+
+
 // prototype structure
 // the structure is created from the dome to the other side of the prototype (intuitive?)
 
@@ -225,78 +228,82 @@ const cilinder3 = new THREE.Mesh(cilinder3Geometry, cilinder3Material);
 cilinder3.position.set(-6, 1, -4.3);
 scene.add(cilinder3);
 
+// mars house config
 
-
-
-
-// unnecesary elements (see what to do?)
-
-const conne8Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne8Material = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
-const conne8 = new THREE.Mesh(conne8Geometry, conne8Material);
-conne8.rotation.x = Math.PI / 2; 
-conne8.position.set(-6, 0.7, -5.5); 
-scene.add(conne8);
-
-const conne9Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne9Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne9 = new THREE.Mesh(conne9Geometry, conne9Material);
-conne9.rotation.x = Math.PI / 2; 
-conne9.position.set(1.5, 1, 3.75); 
-scene.add(conne9);
-
-
-
-
+// elements material config
 
 const marsHouse = new THREE.Group();
-const houseWallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75", roughness: 0.9 });
-const houseRoofMaterial = new THREE.MeshStandardMaterial({ color: "#a9573e", roughness: 0.85 });
-const houseLockMaterial = new THREE.MeshStandardMaterial({ color: "#83513f", metalness: 0.15, roughness: 0.75 });
-const houseWindowMaterial = new THREE.MeshStandardMaterial({ color: "#55a9ba", emissive: "#18343a", metalness: 0.2, roughness: 0.35, side: THREE.DoubleSide });
-const houseBody = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.05, 1.8, 12), houseWallMaterial);
+const wallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75" });
+const roofMaterial = new THREE.MeshStandardMaterial({ color: "#a9573e" });
+const lockMaterial = new THREE.MeshStandardMaterial({ color: "#83513f", metalness: 0.2 });
+const windowMaterial = new THREE.MeshStandardMaterial({ color: "#55a9ba", emissive: "#18343a", metalness: 0.2, roughness: 0.35, side: THREE.DoubleSide });
+
+// houseBody config
+
+const houseBody = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.05, 1.8, 12), wallMaterial);
 houseBody.position.y = 1.1;
 marsHouse.add(houseBody);
 
-const houseRoof = new THREE.Mesh(
+// houseRoof config
+const roof = new THREE.Mesh(
   new THREE.SphereGeometry(1.8, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-  houseRoofMaterial
+  roofMaterial
 );
-houseRoof.position.y = 2;
-marsHouse.add(houseRoof);
+roof.position.y = 2;
+marsHouse.add(roof);
 
-const houseRing = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.09, 6, 16), houseLockMaterial);
-houseRing.rotation.x = Math.PI / 2;
-houseRing.position.y = 1.9;
-marsHouse.add(houseRing);
+// houseRing config
 
-const houseAirlock = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.3, 10), houseLockMaterial);
-houseAirlock.rotation.z = Math.PI / 2;
-houseAirlock.position.set(2.15, 0.75, 0);
-marsHouse.add(houseAirlock);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.09, 6, 16), lockMaterial);
+ring.rotation.x = Math.PI / 2;
+ring.position.y = 1.9;
+marsHouse.add(ring);
 
-const houseDoor = new THREE.Mesh(new THREE.CircleGeometry(0.43, 16), houseRoofMaterial);
-houseDoor.rotation.y = Math.PI / 2;
-houseDoor.position.set(2.82, 0.75, 0);
-marsHouse.add(houseDoor);
+// houseAirLock config
 
-const houseWindow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), houseWindowMaterial);
+const airLock = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.3, 10), lockMaterial);
+airLock.rotation.z = Math.PI / 2;
+airLock.position.set(2.15, 0.75, 0);
+marsHouse.add(airLock);
+
+// houseDoor config
+
+const door = new THREE.Mesh(new THREE.CircleGeometry(0.43, 16), roofMaterial);
+door.rotation.y = Math.PI / 2;
+door.position.set(2.82, 0.75, 0);
+marsHouse.add(door);
+
+// houseWindow config
+
+const houseWindow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), windowMaterial);
 houseWindow.rotation.y = Math.PI / 2;
 houseWindow.position.set(1.82, 2.05, 0);
 marsHouse.add(houseWindow);
 
-const houseAntenna = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.035, 0.05, 1.1, 6),
-  houseLockMaterial
-);
-houseAntenna.position.set(-0.45, 3.35, 0);
-marsHouse.add(houseAntenna);
+// houseAntenna config
 
-const antennaTip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), houseWindowMaterial);
-antennaTip.position.set(-0.45, 3.95, 0);
-marsHouse.add(antennaTip);
+const antenna = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.035, 0.05, 1.1, 6),
+  lockMaterial
+);
+antenna.position.set(-0.45, 3.35, 0);
+marsHouse.add(antenna);
+
+// houseAntennaCircle config
+
+const antennaCircle = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), windowMaterial);
+antennaCircle.position.set(-0.45, 3.95, 0);
+marsHouse.add(antennaCircle);
+
+// marsHouse position config
 marsHouse.position.set(9, 0, -6.5);
 scene.add(marsHouse);
+
+
+
+
+
+// rocket config
 
 const rocket = new THREE.Group();
 const rocketBodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.12, roughness: 0.5 });
@@ -358,7 +365,7 @@ figures.updateMatrixWorld(true);
 const figureBounds = new THREE.Box3().setFromObject(figures);
 const figureCenter = figureBounds.getCenter(new THREE.Vector3());
 const figureCorners = [];
-const cameraDirection = new THREE.Vector3(4, 2, 4).normalize(); // change of pov on x, y, z
+const cameraDirection = new THREE.Vector3(2, 2, 4).normalize(); // change of pov on x, y, z
 
 for (const figure of figureObjects) {
   const meshBounds = new THREE.Box3().setFromObject(figure);
@@ -430,6 +437,13 @@ function getTerrainHeight(x, z) {
 
   return height;
 }
+
+
+
+
+// suelo config
+
+
 
 const geometrySuelo = new THREE.PlaneGeometry(80, 80, 120, 120);
 const terrainPositions = geometrySuelo.attributes.position;
