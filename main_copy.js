@@ -165,7 +165,7 @@ const upperCatalyst = new THREE.Mesh(upperCatalystGeometry, upperCatalystMateria
 upperCatalyst.position.set(-6, 3.9, 5.7); 
 scene.add(upperCatalyst)
 
-// upper the catalyst? config
+// under the catalyst? config
 
 const underCatalystGeometry = new THREE.BoxGeometry(1, 0.4, 5);
 const underCatalystMaterial = new THREE.MeshStandardMaterial({ color: "gris" });
@@ -182,17 +182,18 @@ tube4.rotation.x = Math.PI / 2;
 tube4.position.set(-6, 3.9, 4); 
 scene.add(tube4);
 
+// synthesizer? config
+
+const synthGeomtery = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+const syntMaterial = new THREE.MeshStandardMaterial({ color: "#83a7eb", side: THREE.DoubleSide });
+const synth = new THREE.Mesh(synthGeomtery, syntMaterial);
+synth.position.set(-6, 3.2, 1.6); 
+scene.add(synth);
 
 
 
 
-
-
-const geometrydiv = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
-const materialdiv = new THREE.MeshStandardMaterial({ color: "#83a7eb", side: THREE.DoubleSide });
-const div = new THREE.Mesh(geometrydiv, materialdiv);
-div.position.set(-6, 3.2, 1.6); 
-scene.add(div);
+// tube 5 config
 
 const conne5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
 const conne5Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
@@ -202,6 +203,8 @@ conne5.rotation.z = Math.PI / 2;
 conne5.position.set(-3.5, 3.5, 1.75); 
 scene.add(conne5);
 
+// tube 6 config
+
 const conne6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
 const conne6Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
 const conne6 = new THREE.Mesh(conne6Geometry, conne6Material);
@@ -209,11 +212,15 @@ conne6.rotation.x = Math.PI / 2;
 conne6.position.set(-6, 3.9, -1.3); 
 scene.add(conne6);
 
+// cilinder 2 config
+
 const gasGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
 const gasMaterial = new THREE.MeshStandardMaterial({ color: "#e0ed66", metalness: 0.3, roughness: 0.7 });
 const gas = new THREE.Mesh(gasGeometry, gasMaterial);
 gas.position.set(1, 1, 1.75);
 scene.add(gas);
+
+// tube 7 config
 
 const conne7Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
 const conne7Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
@@ -222,11 +229,19 @@ conne7.rotation.x = Math.PI / 2;
 conne7.position.set(-6, 3.9, -1.3); 
 scene.add(conne7);
 
+// cilinder 3 config
+
 const pypoGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
 const pypoMaterial = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
 const pypo = new THREE.Mesh(pypoGeometry, pypoMaterial);
 pypo.position.set(-6, 1, -4.3);
 scene.add(pypo);
+
+
+
+
+
+// unnecesary elements (see what to do?)
 
 const conne8Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
 const conne8Material = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
@@ -241,6 +256,10 @@ const conne9 = new THREE.Mesh(conne9Geometry, conne9Material);
 conne9.rotation.x = Math.PI / 2; 
 conne9.position.set(1.5, 1, 3.75); 
 scene.add(conne9);
+
+
+
+
 
 const marsHouse = new THREE.Group();
 const houseWallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75", roughness: 0.9 });
