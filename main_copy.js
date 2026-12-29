@@ -397,19 +397,22 @@ scene.add(rocket);
 
 
 
-
+// figures config (figures grouped together, figures scaled to fit the scene, new position of the camera in order to frame them)
 const figures = new THREE.Group();
-const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight);
+const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight); // all the figures except skyDome and lights
 
 for (const figure of figureObjects) {
   scene.remove(figure);
   figures.add(figure);
-}
+} // removes from scene, add it to the new figures group
 
-figures.scale.setScalar(3);
-scene.add(figures);
+figures.scale.setScalar(3.25); // setting the scale of the objects
+scene.add(figures); // adding the new figures group to the scene
+
 
 figures.updateMatrixWorld(true);
+
+
 const figureBounds = new THREE.Box3().setFromObject(figures);
 const figureCenter = figureBounds.getCenter(new THREE.Vector3());
 const figureCorners = [];
@@ -430,6 +433,7 @@ for (const figure of figureObjects) {
     }
   }
 }
+
 
 function frameFigures() {
   camera.aspect = window.innerWidth / window.innerHeight;
