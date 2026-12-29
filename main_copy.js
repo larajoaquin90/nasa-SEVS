@@ -190,52 +190,40 @@ const synth = new THREE.Mesh(synthGeomtery, syntMaterial);
 synth.position.set(-6, 3.2, 1.6); 
 scene.add(synth);
 
-
-
-
 // tube 5 config
 
-const conne5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
-const conne5Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne5 = new THREE.Mesh(conne5Geometry, conne5Material);
-conne5.rotation.x = Math.PI / 2; 
-conne5.rotation.z = Math.PI / 2; 
-conne5.position.set(-3.5, 3.5, 1.75); 
-scene.add(conne5);
-
-// tube 6 config
-
-const conne6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
-const conne6Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne6 = new THREE.Mesh(conne6Geometry, conne6Material);
-conne6.rotation.x = Math.PI / 2; 
-conne6.position.set(-6, 3.9, -1.3); 
-scene.add(conne6);
+const tube5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
+const tube5Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube5 = new THREE.Mesh(tube5Geometry, tube5Material);
+tube5.rotation.x = Math.PI / 2; 
+tube5.rotation.z = Math.PI / 2; // to build the connectiong between the synthesizer? and cilinder 2
+tube5.position.set(-3.5, 3.5, 1.75); 
+scene.add(tube5);
 
 // cilinder 2 config
 
-const gasGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
-const gasMaterial = new THREE.MeshStandardMaterial({ color: "#e0ed66", metalness: 0.3, roughness: 0.7 });
-const gas = new THREE.Mesh(gasGeometry, gasMaterial);
-gas.position.set(1, 1, 1.75);
-scene.add(gas);
+const cilinder2Geometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const cilinder2Material = new THREE.MeshStandardMaterial({ color: "#e0ed66", metalness: 0.3, roughness: 0.7 });
+const cilinder2 = new THREE.Mesh(cilinder2Geometry, cilinder2Material);
+cilinder2.position.set(1, 1, 1.75);
+scene.add(cilinder2);
 
-// tube 7 config
+// tube 6 config
 
-const conne7Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
-const conne7Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne7 = new THREE.Mesh(conne7Geometry, conne7Material);
-conne7.rotation.x = Math.PI / 2; 
-conne7.position.set(-6, 3.9, -1.3); 
-scene.add(conne7);
+const tube6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
+const tube6Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube6 = new THREE.Mesh(tube6Geometry, tube6Material);
+tube6.rotation.x = Math.PI / 2; 
+tube6.position.set(-6, 3.9, -1.3); 
+scene.add(tube6);
 
 // cilinder 3 config
 
-const pypoGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
-const pypoMaterial = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
-const pypo = new THREE.Mesh(pypoGeometry, pypoMaterial);
-pypo.position.set(-6, 1, -4.3);
-scene.add(pypo);
+const cilinder3Geometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const cilinder3Material = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
+const cilinder3 = new THREE.Mesh(cilinder3Geometry, cilinder3Material);
+cilinder3.position.set(-6, 1, -4.3);
+scene.add(cilinder3);
 
 
 
