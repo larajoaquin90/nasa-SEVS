@@ -398,6 +398,7 @@ scene.add(rocket);
 
 
 // figures config (figures grouped together, figures scaled to fit the scene, new position of the camera in order to frame them)
+
 const figures = new THREE.Group();
 const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight); // all the figures except skyDome and lights
 
@@ -411,16 +412,14 @@ scene.add(figures); // adding the new figures group to the scene
 
 
 figures.updateMatrixWorld(true);
-
-
-const figureBounds = new THREE.Box3().setFromObject(figures);
-const figureCenter = figureBounds.getCenter(new THREE.Vector3());
-const figureCorners = [];
-const cameraDirection = new THREE.Vector3(2, 2, 4).normalize(); // change of pov on x, y, z
+const figureBounds = new THREE.Box3().setFromObject(figures); // Box3 -> box that enclose all the figures (scaled elements in the scene)
+const figureCenter = figureBounds.getCenter(new THREE.Vector3()); // center of Box3
+const figureCorners = []; 
+const cameraDirection = new THREE.Vector3(2, 2, 4).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
 
 for (const figure of figureObjects) {
-  const meshBounds = new THREE.Box3().setFromObject(figure);
-
+  const meshBounds = new THREE.Box3().setFromObject(figure); //  for every figure in Box3, it computes the min and max of the figure-corners
+  // next for loop -> generates the 8 cornes of the 3D box that encloses the figure (min and max of x, y, z)
   for (let x = 0; x <= 1; x += 1) {
     for (let y = 0; y <= 1; y += 1) {
       for (let z = 0; z <= 1; z += 1) {
@@ -437,18 +436,19 @@ for (const figure of figureObjects) {
 
 function frameFigures() {
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); // updates the camera's projection with the new aspect ratio 
 
-  let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1;
-  let farthestDistance = closestDistance * 20;
+  let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1; // +1 for margin to avoid clipping
+  let farthestDistance = closestDistance * 20; // +20 for margin to avoid clipping
 
-  for (let iteration = 0; iteration < 24; iteration += 1) {
+  for (let iteration = 0; iteration < 6; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
     const distance = (closestDistance + farthestDistance) / 2;
     camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
     camera.lookAt(figureCenter);
     camera.updateMatrixWorld();
 
-    const projectedExtent = Math.max(
+    // 
+    const projectedExtent = Math.max( 
       ...figureCorners.map((corner) => {
         const projectedCorner = corner.clone().project(camera);
         return Math.max(Math.abs(projectedCorner.x), Math.abs(projectedCorner.y));
@@ -458,7 +458,7 @@ function frameFigures() {
     if (projectedExtent > 0.5) { // upper distance controller
       closestDistance = distance;
     } else {
-      farthestDistance = distance;
+      farthestDistance = distance; // closer pov
     }
   }
 
@@ -467,7 +467,17 @@ function frameFigures() {
   camera.updateMatrixWorld();
 }
 
-frameFigures();
+frameFigures(); // runs new framing
+
+
+
+
+
+
+
+
+
+
 
 const craters = Array.from({ length: 24 }, (_, index) => {
   const angle = index * 2.399963229728653;
