@@ -477,7 +477,7 @@ frameFigures(); // runs new framing
 
 
 
-// suelo config
+// terrain config
 
 // craters config
 
@@ -507,15 +507,10 @@ function getTerrainHeight(x, z) {
 
 
 
+// terrain geometry config
 
-
-
-
-
-// suelo config
-
-const geometrySuelo = new THREE.PlaneGeometry(80, 80, 120, 120);
-const terrainPositions = geometrySuelo.attributes.position;
+const terrainGeometry = new THREE.PlaneGeometry(80, 80, 120, 120);
+const terrainPositions = terrainGeometry.attributes.position;
 const terrainColors = [];
 const baseTerrainColor = new THREE.Color("#c8734e");
 
@@ -528,12 +523,12 @@ for (let index = 0; index < terrainPositions.count; index += 1) {
   terrainColors.push(baseTerrainColor.r * colorVariation, baseTerrainColor.g * colorVariation, baseTerrainColor.b * colorVariation);
 }
 
-geometrySuelo.setAttribute("color", new THREE.Float32BufferAttribute(terrainColors, 3));
-geometrySuelo.computeVertexNormals();
-const materialSuelo = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
-const suelo = new THREE.Mesh(geometrySuelo, materialSuelo);
-suelo.rotation.x = -Math.PI / 2;
-scene.add(suelo);
+terrainGeometry.setAttribute("color", new THREE.Float32BufferAttribute(terrainColors, 3));
+terrainGeometry.computeVertexNormals();
+const materialTerrain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+const terrain = new THREE.Mesh(terrainGeometry, materialTerrain);
+terrain.rotation.x = -Math.PI / 2;
+scene.add(terrain);
 
 const rockGeometry = new THREE.IcosahedronGeometry(1, 0);
 const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
