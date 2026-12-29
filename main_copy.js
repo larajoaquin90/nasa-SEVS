@@ -323,55 +323,55 @@ scene.add(marsHouse);
 // elements material config
 
 const rocket = new THREE.Group();
-const rbodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.15, roughness: 0.5 });
-const RedMaterial = new THREE.MeshStandardMaterial({ color: "#c63832", metalness: 0.15, roughness: 0.5 });
-const rwindowMaterial = new THREE.MeshStandardMaterial({ color: "#244a70", metalness: 0.4, roughness: 0.4 });
-const rengineMaterial = new THREE.MeshStandardMaterial({ color: "#555b60", metalness: 0.7, roughness: 0.4 });
+const rbodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.1, roughness: 0.5 });
+const RedMaterial = new THREE.MeshStandardMaterial({ color: "#c63832", metalness: 0.1, roughness: 0.5 });
+const rwindowMaterial = new THREE.MeshStandardMaterial({ color: "#244a70", metalness: 0.5, roughness: 0.5 });
+const rengineMaterial = new THREE.MeshStandardMaterial({ color: "#555b60", metalness: 0.75, roughness: 0.5 });
 
 // rockeyBody config
 
-const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 4.2, 16), rbodyMaterial);
+const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 4.5, 16), rbodyMaterial);
 rocketBody.position.y = 2.8;
 rocket.add(rocketBody);
 
 // rocketNose config
 
-const nose = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.7, 16), RedMaterial);
-nose.position.y = 5.75;
+const nose = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.8, 16), RedMaterial);
+nose.position.y = 5.90;
 rocket.add(nose);
 
 // rocketStripe config
 
-const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.59, 0.59, 0.42, 16), RedMaterial);
-stripe.position.y = 1.55;
+const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.4, 16), RedMaterial);
+stripe.position.y = 1.5;
 rocket.add(stripe);
 
 // rokcketEngine config
 
-const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.48, 0.65, 12), rengineMaterial);
+const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.65, 12), rengineMaterial);
 engine.position.y = 0.6;
 rocket.add(engine);
 
 // rocketUnderShape config
 
 const underShape = new THREE.Shape();
-underShape.moveTo(0.48, -0.55);
-underShape.lineTo(1.08, -1.65);
-underShape.lineTo(0.48, -1.65);
+underShape.moveTo(0.5, -0.5);
+underShape.lineTo(1, -1.75);
+underShape.lineTo(0.5, -1.75);
 underShape.closePath();
-const underGeometry = new THREE.ExtrudeGeometry(underShape, { depth: 0.12, bevelEnabled: false });
+const underGeometry = new THREE.ExtrudeGeometry(underShape, { depth: 0.15, bevelEnabled: false });
 
 for (let index = 0; index < 3; index += 1) {
   const under = new THREE.Mesh(underGeometry, RedMaterial);
-  under.position.y = 1.45;
+  under.position.y = 1.5;
   under.rotation.y = (index * Math.PI * 2) / 3;
   rocket.add(under);
 }
 
-for (const height of [3.25, 4.05]) {
-  const rwindow = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), rwindowMaterial);
+for (const height of [3.25, 4]) {
+  const rwindow = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), rwindowMaterial);
   rwindow.scale.set(0.12, 1, 1);
-  rwindow.position.set(0.59, height, 0);
+  rwindow.position.set(0.63, height, 0);
   rocket.add(rwindow);
 }
 
