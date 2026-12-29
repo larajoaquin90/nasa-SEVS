@@ -415,7 +415,7 @@ figures.updateMatrixWorld(true);
 const figureBounds = new THREE.Box3().setFromObject(figures); // Box3 -> box that enclose all the figures (scaled elements in the scene)
 const figureCenter = figureBounds.getCenter(new THREE.Vector3()); // center of Box3
 const figureCorners = []; 
-const cameraDirection = new THREE.Vector3(2, 2, 4).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
+const cameraDirection = new THREE.Vector3(2, 1, 2).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
 
 for (const figure of figureObjects) {
   const meshBounds = new THREE.Box3().setFromObject(figure); //  for every figure in Box3, it computes the min and max of the figure-corners
@@ -441,7 +441,7 @@ function frameFigures() {
   let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1; // +1 for margin to avoid clipping
   let farthestDistance = closestDistance * 20; // +20 for margin to avoid clipping
 
-  for (let iteration = 0; iteration < 6; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
+  for (let iteration = 0; iteration < 24; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
     const distance = (closestDistance + farthestDistance) / 2;
     camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
     camera.lookAt(figureCenter);
@@ -455,7 +455,7 @@ function frameFigures() {
       })
     );
 
-    if (projectedExtent > 0.5) { // upper distance controller
+    if (projectedExtent > 1) { // upper distance controller
       closestDistance = distance;
     } else {
       farthestDistance = distance; // closer pov
@@ -477,29 +477,30 @@ frameFigures(); // runs new framing
 
 
 
+// suelo config
 
+// craters config
 
-const craters = Array.from({ length: 24 }, (_, index) => {
-  const angle = index * 2.399963229728653;
-  const radius = 9.5 + Math.sqrt(index / 23) * 24;
-  return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, radius: 1.8 + (index % 4) * 0.38 };
+const craters = Array.from({ length: 20 }, (_, index) => {
+  const angle = index * 2.539963229728653; // idk why this number lol
+  const radius = 10 + Math.sqrt(index / 19) * 20;
+  return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, radius: 2 + (index % 5) * 0.25 };
 });
 
 function getTerrainHeight(x, z) {
-  let height = Math.sin(x * 0.12 + Math.sin(z * 0.07)) * 0.28 + Math.cos(z * 0.16 - x * 0.08) * 0.18;
-  height += Math.sin((x + z) * 0.65) * 0.035;
+  let height = Math.sin(x * 0.12 + Math.sin(z * 0.7)) * 0.28 + Math.cos(z * 0.16 - x * 0.08) * 0.18;
+  height += Math.sin((x + z) * 0.5) * 0.275; // variations to the terrain
 
   for (const crater of craters) {
     const distance = Math.hypot(x - crater.x, z - crater.z);
     const bowl = Math.max(0, 1 - distance / crater.radius);
     const rim = Math.max(0, 1 - Math.abs(distance - crater.radius * 0.82) / (crater.radius * 0.18));
-    height -= bowl * 0.2;
-    height += rim * 0.08;
+    height -= bowl * 2.5; // depth of each crater
+    height += rim * 0.75; // height of rim 
   }
 
   return height;
 }
-
 
 
 
