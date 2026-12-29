@@ -366,6 +366,8 @@ underShape.lineTo(0.5, -1.75);
 underShape.closePath();
 const underGeometry = new THREE.ExtrudeGeometry(underShape, { depth: 0.15, bevelEnabled: false });
 
+// rocketUnderShape material config
+
 for (let index = 0; index < 3; index += 1) {
   const under = new THREE.Mesh(underGeometry, RedMaterial);
   under.position.y = 1.5;
@@ -373,13 +375,16 @@ for (let index = 0; index < 3; index += 1) {
   rocket.add(under);
 }
 
+// rocketWindow config
+
 for (const height of [3.25, 4]) {
   const rwindow = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), rwindowMaterial);
   rwindow.scale.set(0.12, 1, 1);
   rwindow.position.set(0.63, height, 0);
   rocket.add(rwindow);
 }
-
+ // rocket positiong config
+ 
 rocket.position.set(-6.8, 0, 7.8);
 scene.add(rocket);
 
