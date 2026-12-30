@@ -403,7 +403,8 @@ for (const height of [3.25, 4]) {
 }
  // rocket positiong config
  
-rocket.position.set(-6.8, 0, 7.8);
+rocket.position.set(3.25, 0, -11.25);
+rocket.rotation.y = -Math.PI / 2;
 scene.add(rocket);
 
 
@@ -433,7 +434,7 @@ figures.updateMatrixWorld(true);
 const figureBounds = new THREE.Box3().setFromObject(figures); // Box3 -> box that enclose all the figures (scaled elements in the scene)
 const figureCenter = figureBounds.getCenter(new THREE.Vector3()); // center of Box3
 const figureCorners = []; 
-const cameraDirection = new THREE.Vector3(2, 1, 2).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
+const cameraDirection = new THREE.Vector3(2, 10, -4).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
 
 for (const figure of figureObjects) {
   const meshBounds = new THREE.Box3().setFromObject(figure); //  for every figure in Box3, it computes the min and max of the figure-corners
@@ -459,7 +460,7 @@ function frameFigures() {
   let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1; // +1 for margin to avoid clipping
   let farthestDistance = closestDistance * 20; // +20 for margin to avoid clipping
 
-  for (let iteration = 0; iteration < 7; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
+  for (let iteration = 0; iteration < 5; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
     const distance = (closestDistance + farthestDistance) / 2;
     camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
     camera.lookAt(figureCenter);
