@@ -58,9 +58,11 @@ scene.add(directionalLight); // adding it to the scene
 
 
 
+// leaving all this on commet for now (taking out the original dome?)
 
+/*
 
-// config of larger dome
+// larger dome config
 
 const geometryDomo = new THREE.SphereGeometry(2, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2); // geometry config of the dome
 const materialDomo = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -69,7 +71,7 @@ scene.add(Domo);
 Domo.position.x = 6;
 Domo.position.z = -4;
 
-// config of dome upper-right
+// upper-right dome config
 
 const geometryDomo1 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo1 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -78,7 +80,7 @@ scene.add(Domo1);
 Domo1.position.x = 7.2;
 Domo1.position.z = -5.5;
 
-// config of dome upper-left
+// upper-left dome config
 
 const geometryDomo2 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo2 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -87,7 +89,7 @@ scene.add(Domo2);
 Domo2.position.x = 4.8;
 Domo2.position.z = -5.5;
 
-// config of dome lower-right
+// lower-right dome config
 
 const geometryDomo3 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo3 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -96,7 +98,7 @@ scene.add(Domo3);
 Domo3.position.x = 7.2;
 Domo3.position.z = -2.8;
 
-// config of dome lower-left
+// lower-left dome config
 
 const geometryDomo4 = new THREE.SphereGeometry(1, 64, 64, 0, Math.PI * 2, 0, Math.PI / 2); // gemometry config of the dome
 const materialDomo4 = new THREE.MeshStandardMaterial({ color: "white", side: THREE.DoubleSide }); // material config of the dome
@@ -105,232 +107,339 @@ scene.add(Domo4);
 Domo4.position.x = 4.8;
 Domo4.position.z = -2.8;
 
+*/
 
 
 
-// structure of the prototype
 
-const sevsbarrGeometry = new THREE.CylinderGeometry(1.4, 1.4, 5, 32, 1, false);
-const sevsbarrMaterial = new THREE.MeshStandardMaterial({ color: "#9ae522", metalness: 0.3, roughness: 0.7 });
-const sevsbarr = new THREE.Mesh(sevsbarrGeometry, sevsbarrMaterial);
-sevsbarr.rotation.z = Math.PI / 2;
-sevsbarr.position.set(3.5, 1.3, 5);
-scene.add(sevsbarr);
 
-const conne1Geometry = new THREE.CylinderGeometry(0.3, 0.3, 5.5, 32, 1, false);
-const conne1Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne1 = new THREE.Mesh(conne1Geometry, conne1Material);
-conne1.rotation.z = Math.PI / 2; 
-conne1.position.set(-1.5, 1, 5.5); 
-scene.add(conne1);
 
-const conne2Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
-const conne2Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne2 = new THREE.Mesh(conne2Geometry, conne2Material);
-conne2.position.set(-4.1, 2.4, 5.6); 
-scene.add(conne2);
 
-const conne4Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne4Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne4 = new THREE.Mesh(conne4Geometry, conne4Material);
-conne4.rotation.z = Math.PI / 2; 
-conne4.position.set(-4.9, 4, 5.5); 
-scene.add(conne4)
 
-const macharGeometry = new THREE.CylinderGeometry(0.3, .9, 1.2, 32, 1, false);
-const macharMaterial = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
-const machar = new THREE.Mesh(macharGeometry, macharMaterial);
-machar.position.set(-6.1, 2.6, 5.7); 
-machar.rotation.x = -Math.PI ; 
-scene.add(machar);
+// prototype structure
+// the structure is created from the dome to the other side of the prototype (intuitive?)
 
-const geometryCubo = new THREE.BoxGeometry(1.4, 1.4, 1.4);
-const materialCubo = new THREE.MeshStandardMaterial({ color: "black" });
-const cubo = new THREE.Mesh(geometryCubo, materialCubo);
-cubo.position.set(-6, 3.9, 5.7); 
-scene.add(cubo)
+// cilinder 1 config (the material & color is for chemicals-explanation purposes?)
 
-const geometryPlatChat = new THREE.BoxGeometry(1, 0.4, 5);
-const materialPlatChat = new THREE.MeshStandardMaterial({ color: "gris" });
-const PlatChat = new THREE.Mesh(geometryPlatChat, materialPlatChat);
-PlatChat.position.set(-6, 0.7, 6.5); 
-scene.add(PlatChat)
+const cilinder1Geometry = new THREE.CylinderGeometry(1.4, 1.4, 5, 32, 1, false);
+const cilinder1Material = new THREE.MeshStandardMaterial({ color: "#9ae522", metalness: 0.3, roughness: 0.7 });
+const cilinder1 = new THREE.Mesh(cilinder1Geometry, cilinder1Material);
+cilinder1.rotation.z = Math.PI / 2;
+cilinder1.position.set(3.5, 1.3, 5);
+scene.add(cilinder1);
 
-const conne3Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne3Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne3 = new THREE.Mesh(conne3Geometry, conne3Material);
-conne3.rotation.x = Math.PI / 2; 
-conne3.position.set(-6, 3.9, 4); 
-scene.add(conne3);
+// tube 1 config
 
-const geometrydiv = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
-const materialdiv = new THREE.MeshStandardMaterial({ color: "#83a7eb", side: THREE.DoubleSide });
-const div = new THREE.Mesh(geometrydiv, materialdiv);
-div.position.set(-6, 3.2, 1.6); 
-scene.add(div);
+const tube1Geometry = new THREE.CylinderGeometry(0.3, 0.3, 5.5, 32, 1, false);
+const tube1Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube1 = new THREE.Mesh(tube1Geometry, tube1Material);
+tube1.rotation.z = Math.PI / 2; 
+tube1.position.set(-1.5, 1, 5.5); 
+scene.add(tube1);
 
-const conne5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
-const conne5Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne5 = new THREE.Mesh(conne5Geometry, conne5Material);
-conne5.rotation.x = Math.PI / 2; 
-conne5.rotation.z = Math.PI / 2; 
-conne5.position.set(-3.5, 3.5, 1.75); 
-scene.add(conne5);
+// tube 2 config
 
-const conne6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
-const conne6Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne6 = new THREE.Mesh(conne6Geometry, conne6Material);
-conne6.rotation.x = Math.PI / 2; 
-conne6.position.set(-6, 3.9, -1.3); 
-scene.add(conne6);
+const tube2Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
+const tube2Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube2 = new THREE.Mesh(tube2Geometry, tube2Material);
+tube2.position.set(-4.1, 2.4, 5.6); 
+scene.add(tube2);
 
-const gasGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
-const gasMaterial = new THREE.MeshStandardMaterial({ color: "#e0ed66", metalness: 0.3, roughness: 0.7 });
-const gas = new THREE.Mesh(gasGeometry, gasMaterial);
-gas.position.set(1, 1, 1.75);
-scene.add(gas);
+// tube 3 config
 
-const conne7Geometry = new THREE.CylinderGeometry(0.3, 0.3, 3, 32, 1, false);
-const conne7Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne7 = new THREE.Mesh(conne7Geometry, conne7Material);
-conne7.rotation.x = Math.PI / 2; 
-conne7.position.set(-6, 3.9, -1.3); 
-scene.add(conne7);
+const tube3Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const tube3Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube3 = new THREE.Mesh(tube3Geometry, tube3Material);
+tube3.rotation.z = Math.PI / 2; 
+tube3.position.set(-4.9, 4, 5.5); 
+scene.add(tube3)
 
-const pypoGeometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
-const pypoMaterial = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
-const pypo = new THREE.Mesh(pypoGeometry, pypoMaterial);
-pypo.position.set(-6, 1, -4.3);
-scene.add(pypo);
+// black thing config (catalyst?)
 
-const conne8Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne8Material = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
-const conne8 = new THREE.Mesh(conne8Geometry, conne8Material);
-conne8.rotation.x = Math.PI / 2; 
-conne8.position.set(-6, 0.7, -5.5); 
-scene.add(conne8);
+// base of the catalyst? config
 
-const conne9Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
-const conne9Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
-const conne9 = new THREE.Mesh(conne9Geometry, conne9Material);
-conne9.rotation.x = Math.PI / 2; 
-conne9.position.set(1.5, 1, 3.75); 
-scene.add(conne9);
+const baseCatalystGeometry = new THREE.CylinderGeometry(0.3, .9, 1.2, 32, 1, false);
+const baseCatalystMaterial = new THREE.MeshStandardMaterial({ color: "black", metalness: 0.3, roughness: 0.7 });
+const baseCatalyst = new THREE.Mesh(baseCatalystGeometry, baseCatalystMaterial);
+baseCatalyst.position.set(-6.1, 2.6, 5.7); 
+baseCatalyst.rotation.x = -Math.PI ; 
+scene.add(baseCatalyst);
+
+// upper side of the catalyst? config
+
+const upperCatalystGeometry = new THREE.BoxGeometry(1.4, 1.4, 1.4);
+const upperCatalystMaterial = new THREE.MeshStandardMaterial({ color: "black" });
+const upperCatalyst = new THREE.Mesh(upperCatalystGeometry, upperCatalystMaterial);
+upperCatalyst.position.set(-6, 3.9, 5.7); 
+scene.add(upperCatalyst)
+
+// under the catalyst? config
+
+const underCatalystGeometry = new THREE.BoxGeometry(1, 0.4, 5);
+const underCatalystMaterial = new THREE.MeshStandardMaterial({ color: "gris" });
+const underCatalyst = new THREE.Mesh(underCatalystGeometry, underCatalystMaterial);
+underCatalyst.position.set(-6, 0.7, 6.5); 
+scene.add(underCatalyst)
+
+// tube 4 config
+
+const tube4Geometry = new THREE.CylinderGeometry(0.3, 0.3, 2, 32, 1, false);
+const tube4Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube4 = new THREE.Mesh(tube4Geometry, tube4Material);
+tube4.rotation.x = Math.PI / 2; 
+tube4.position.set(-6, 3.9, 4); 
+scene.add(tube4);
+
+// synthesizer? config
+
+const synthGeomtery = new THREE.SphereGeometry(1.7, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2);
+const syntMaterial = new THREE.MeshStandardMaterial({ color: "#83a7eb", side: THREE.DoubleSide });
+const synth = new THREE.Mesh(synthGeomtery, syntMaterial);
+synth.position.set(-6, 3.2, 1.6); 
+scene.add(synth);
+
+// tube 5 config
+
+const tube5Geometry = new THREE.CylinderGeometry(0.3, 0.3, 6, 32, 1, false);
+const tube5Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube5 = new THREE.Mesh(tube5Geometry, tube5Material);
+tube5.rotation.x = Math.PI / 2; 
+tube5.rotation.z = Math.PI / 2; // to build the connectiong between the synthesizer? and cilinder 2
+tube5.position.set(-3.5, 3.5, 1.75); 
+scene.add(tube5);
+
+// cilinder 2 config
+
+const cilinder2Geometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const cilinder2Material = new THREE.MeshStandardMaterial({ color: "#e0ed66", metalness: 0.3, roughness: 0.7 });
+const cilinder2 = new THREE.Mesh(cilinder2Geometry, cilinder2Material);
+cilinder2.position.set(1, 1, 1.75);
+scene.add(cilinder2);
+
+// tube 6 config
+
+const tube6Geometry = new THREE.CylinderGeometry(0.3, 0.3, 4, 32, 1, false);
+const tube6Material = new THREE.MeshStandardMaterial({ color: "grey", metalness: 0.3, roughness: 0.7 });
+const tube6 = new THREE.Mesh(tube6Geometry, tube6Material);
+tube6.rotation.x = Math.PI / 2; 
+tube6.position.set(-6, 3.9, -1.3); 
+scene.add(tube6);
+
+// cilinder 3 config
+
+const cilinder3Geometry = new THREE.CylinderGeometry(1.5, 1.5, 6.5, 32, 1, false);
+const cilinder3Material = new THREE.MeshStandardMaterial({ color: "#fa61d1", metalness: 0.3, roughness: 0.7 });
+const cilinder3 = new THREE.Mesh(cilinder3Geometry, cilinder3Material);
+cilinder3.position.set(-6, 1, -4.3);
+scene.add(cilinder3);
+
+
+
+
+
+
+
+
+
+
+
+// mars house config
+
+// elements material config
 
 const marsHouse = new THREE.Group();
-const houseWallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75", roughness: 0.9 });
-const houseRoofMaterial = new THREE.MeshStandardMaterial({ color: "#a9573e", roughness: 0.85 });
-const houseLockMaterial = new THREE.MeshStandardMaterial({ color: "#83513f", metalness: 0.15, roughness: 0.75 });
-const houseWindowMaterial = new THREE.MeshStandardMaterial({ color: "#55a9ba", emissive: "#18343a", metalness: 0.2, roughness: 0.35, side: THREE.DoubleSide });
-const houseBody = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.05, 1.8, 12), houseWallMaterial);
+const hwallMaterial = new THREE.MeshStandardMaterial({ color: "#c89a75" });
+const hroofMaterial = new THREE.MeshStandardMaterial({ color: "#a9573e" });
+const hlockMaterial = new THREE.MeshStandardMaterial({ color: "#83513f", metalness: 0.2 });
+const hwindowMaterial = new THREE.MeshStandardMaterial({ color: "#55a9ba", emissive: "#18343a", metalness: 0.2, roughness: 0.35, side: THREE.DoubleSide });
+
+// houseBody config
+
+const houseBody = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.05, 1.8, 12), hwallMaterial);
 houseBody.position.y = 1.1;
 marsHouse.add(houseBody);
 
-const houseRoof = new THREE.Mesh(
+// houseRoof config
+const roof = new THREE.Mesh(
   new THREE.SphereGeometry(1.8, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2),
-  houseRoofMaterial
+  hroofMaterial
 );
-houseRoof.position.y = 2;
-marsHouse.add(houseRoof);
+roof.position.y = 2;
+marsHouse.add(roof);
 
-const houseRing = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.09, 6, 16), houseLockMaterial);
-houseRing.rotation.x = Math.PI / 2;
-houseRing.position.y = 1.9;
-marsHouse.add(houseRing);
+// houseRing config
 
-const houseAirlock = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.3, 10), houseLockMaterial);
-houseAirlock.rotation.z = Math.PI / 2;
-houseAirlock.position.set(2.15, 0.75, 0);
-marsHouse.add(houseAirlock);
+const ring = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.09, 6, 16), hlockMaterial);
+ring.rotation.x = Math.PI / 2;
+ring.position.y = 1.9;
+marsHouse.add(ring);
 
-const houseDoor = new THREE.Mesh(new THREE.CircleGeometry(0.43, 16), houseRoofMaterial);
-houseDoor.rotation.y = Math.PI / 2;
-houseDoor.position.set(2.82, 0.75, 0);
-marsHouse.add(houseDoor);
+// houseAirLock config
 
-const houseWindow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), houseWindowMaterial);
+const airLock = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.3, 10), hlockMaterial);
+airLock.rotation.z = Math.PI / 2;
+airLock.position.set(2.15, 0.75, 0);
+marsHouse.add(airLock);
+
+// houseDoor config
+
+const door = new THREE.Mesh(new THREE.CircleGeometry(0.43, 16), hroofMaterial);
+door.rotation.y = Math.PI / 2;
+door.position.set(2.82, 0.75, 0);
+marsHouse.add(door);
+
+// houseWindow config
+
+const houseWindow = new THREE.Mesh(new THREE.CircleGeometry(0.4, 20), hwindowMaterial);
 houseWindow.rotation.y = Math.PI / 2;
 houseWindow.position.set(1.82, 2.05, 0);
 marsHouse.add(houseWindow);
 
-const houseAntenna = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.035, 0.05, 1.1, 6),
-  houseLockMaterial
-);
-houseAntenna.position.set(-0.45, 3.35, 0);
-marsHouse.add(houseAntenna);
+// houseAntenna config
 
-const antennaTip = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), houseWindowMaterial);
-antennaTip.position.set(-0.45, 3.95, 0);
-marsHouse.add(antennaTip);
-marsHouse.position.set(9, 0, -6.5);
+const antenna = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.035, 0.05, 1.1, 6),
+  hlockMaterial
+);
+antenna.position.set(-0.45, 3.35, 0);
+marsHouse.add(antenna);
+
+// houseAntennaCircle config
+
+const antennaCircle = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), hwindowMaterial);
+antennaCircle.position.set(-0.45, 3.95, 0);
+marsHouse.add(antennaCircle);
+
+// marsHouse position config
+marsHouse.position.set(9, 0, -9);
+marsHouse.rotation.y = -Math.PI / 1.35;
 scene.add(marsHouse);
 
+// creation of marsHouse2
+
+const marsHouse2 = marsHouse.clone();
+marsHouse2.position.set(10.5, 0.01, -6);
+marsHouse2.rotation.y = -Math.PI / 2.75;
+marsHouse2.scale.setScalar(0.5);
+scene.add(marsHouse2);
+
+// creation of marsHouse3
+
+const marsHouse3 = marsHouse.clone();
+marsHouse3.position.set(6.25, 0.01, -11);
+marsHouse3.rotation.y = -Math.PI / 7.75;
+marsHouse3.scale.setScalar(0.5);
+scene.add(marsHouse3);
+
+
+
+
+
+
+
+
+
+
+
+// rocket config
+
+// elements material config
+
 const rocket = new THREE.Group();
-const rocketBodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.12, roughness: 0.5 });
-const rocketRedMaterial = new THREE.MeshStandardMaterial({ color: "#c63832", metalness: 0.12, roughness: 0.55 });
-const rocketWindowMaterial = new THREE.MeshStandardMaterial({ color: "#244a70", metalness: 0.35, roughness: 0.3 });
-const rocketEngineMaterial = new THREE.MeshStandardMaterial({ color: "#555b60", metalness: 0.65, roughness: 0.4 });
-const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.68, 4.2, 16), rocketBodyMaterial);
+const rbodyMaterial = new THREE.MeshStandardMaterial({ color: "#f1eee5", metalness: 0.1, roughness: 0.5 });
+const RedMaterial = new THREE.MeshStandardMaterial({ color: "#c63832", metalness: 0.1, roughness: 0.5 });
+const rwindowMaterial = new THREE.MeshStandardMaterial({ color: "#244a70", metalness: 0.5, roughness: 0.5 });
+const rengineMaterial = new THREE.MeshStandardMaterial({ color: "#555b60", metalness: 0.75, roughness: 0.5 });
+
+// rockeyBody config
+
+const rocketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 4.5, 16), rbodyMaterial);
 rocketBody.position.y = 2.8;
 rocket.add(rocketBody);
 
-const rocketNose = new THREE.Mesh(new THREE.ConeGeometry(0.65, 1.7, 16), rocketRedMaterial);
-rocketNose.position.y = 5.75;
-rocket.add(rocketNose);
+// rocketNose config
 
-const rocketStripe = new THREE.Mesh(new THREE.CylinderGeometry(0.59, 0.59, 0.42, 16), rocketRedMaterial);
-rocketStripe.position.y = 1.55;
-rocket.add(rocketStripe);
+const nose = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.8, 16), RedMaterial);
+nose.position.y = 5.90;
+rocket.add(nose);
 
-const rocketEngine = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.48, 0.65, 12), rocketEngineMaterial);
-rocketEngine.position.y = 0.6;
-rocket.add(rocketEngine);
+// rocketStripe config
 
-const rocketFinShape = new THREE.Shape();
-rocketFinShape.moveTo(0.48, -0.55);
-rocketFinShape.lineTo(1.08, -1.65);
-rocketFinShape.lineTo(0.48, -1.65);
-rocketFinShape.closePath();
-const rocketFinGeometry = new THREE.ExtrudeGeometry(rocketFinShape, { depth: 0.12, bevelEnabled: false });
+const stripe = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.4, 16), RedMaterial);
+stripe.position.y = 1.5;
+rocket.add(stripe);
+
+// rokcketEngine config
+
+const engine = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.65, 12), rengineMaterial);
+engine.position.y = 0.6;
+rocket.add(engine);
+
+// rocketUnderShape config
+
+const underShape = new THREE.Shape();
+underShape.moveTo(0.5, -0.5);
+underShape.lineTo(1, -1.75);
+underShape.lineTo(0.5, -1.75);
+underShape.closePath();
+const underGeometry = new THREE.ExtrudeGeometry(underShape, { depth: 0.15, bevelEnabled: false });
+
+// rocketUnderShape material config
 
 for (let index = 0; index < 3; index += 1) {
-  const rocketFin = new THREE.Mesh(rocketFinGeometry, rocketRedMaterial);
-  rocketFin.position.y = 1.45;
-  rocketFin.rotation.y = (index * Math.PI * 2) / 3;
-  rocket.add(rocketFin);
+  const under = new THREE.Mesh(underGeometry, RedMaterial);
+  under.position.y = 1.5;
+  under.rotation.y = (index * Math.PI * 2) / 3;
+  rocket.add(under);
 }
 
-for (const height of [3.25, 4.05]) {
-  const rocketWindow = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), rocketWindowMaterial);
-  rocketWindow.scale.set(0.12, 1, 1);
-  rocketWindow.position.set(0.59, height, 0);
-  rocket.add(rocketWindow);
-}
+// rocketWindow config
 
-rocket.position.set(-6.8, 0, 7.8);
+for (const height of [3.25, 4]) {
+  const rwindow = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), rwindowMaterial);
+  rwindow.scale.set(0.12, 1, 1);
+  rwindow.position.set(0.63, height, 0);
+  rocket.add(rwindow);
+}
+ // rocket positiong config
+ 
+rocket.position.set(3.25, 0, -11.25);
+rocket.rotation.y = -Math.PI / 2;
 scene.add(rocket);
 
+
+
+
+
+
+
+
+
+
+
+// figures config (figures grouped together, figures scaled to fit the scene, new position of the camera in order to frame them)
+
 const figures = new THREE.Group();
-const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight);
+const figureObjects = scene.children.filter((object) => object !== skyDome && !object.isLight); // all the figures except skyDome and lights
 
 for (const figure of figureObjects) {
   scene.remove(figure);
   figures.add(figure);
-}
+} // removes from scene, add it to the new figures group
 
-figures.scale.setScalar(3);
-scene.add(figures);
+figures.scale.setScalar(3.25); // setting the scale of the objects
+scene.add(figures); // adding the new figures group to the scene
+
 
 figures.updateMatrixWorld(true);
-const figureBounds = new THREE.Box3().setFromObject(figures);
-const figureCenter = figureBounds.getCenter(new THREE.Vector3());
-const figureCorners = [];
-const cameraDirection = new THREE.Vector3(4, 2, 4).normalize(); // change of pov on x, y, z
+const figureBounds = new THREE.Box3().setFromObject(figures); // Box3 -> box that enclose all the figures (scaled elements in the scene)
+const figureCenter = figureBounds.getCenter(new THREE.Vector3()); // center of Box3
+const figureCorners = []; 
+const cameraDirection = new THREE.Vector3(2, 2.5, 2).normalize(); // change of pov on x, y, z (it's basically a vector, so it needs to be normalized to have the unit length)
 
 for (const figure of figureObjects) {
-  const meshBounds = new THREE.Box3().setFromObject(figure);
-
+  const meshBounds = new THREE.Box3().setFromObject(figure); //  for every figure in Box3, it computes the min and max of the figure-corners
+  // next for loop -> generates the 8 cornes of the 3D box that encloses the figure (min and max of x, y, z)
   for (let x = 0; x <= 1; x += 1) {
     for (let y = 0; y <= 1; y += 1) {
       for (let z = 0; z <= 1; z += 1) {
@@ -344,30 +453,32 @@ for (const figure of figureObjects) {
   }
 }
 
+
 function frameFigures() {
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); // updates the camera's projection with the new aspect ratio 
 
-  let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1;
-  let farthestDistance = closestDistance * 20;
+  let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1; // +1 for margin to avoid clipping
+  let farthestDistance = closestDistance * 20; // +20 for margin to avoid clipping
 
-  for (let iteration = 0; iteration < 24; iteration += 1) {
+  for (let iteration = 0; iteration < 5; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
     const distance = (closestDistance + farthestDistance) / 2;
     camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
     camera.lookAt(figureCenter);
     camera.updateMatrixWorld();
 
-    const projectedExtent = Math.max(
+    // 
+    const projectedExtent = Math.max( 
       ...figureCorners.map((corner) => {
         const projectedCorner = corner.clone().project(camera);
         return Math.max(Math.abs(projectedCorner.x), Math.abs(projectedCorner.y));
       })
     );
 
-    if (projectedExtent > 0.5) { // upper distance controller
+    if (projectedExtent > 1) { // upper distance controller
       closestDistance = distance;
     } else {
-      farthestDistance = distance;
+      farthestDistance = distance; // closer pov
     }
   }
 
@@ -376,71 +487,115 @@ function frameFigures() {
   camera.updateMatrixWorld();
 }
 
-frameFigures();
+frameFigures(); // runs new framing
 
-const craters = Array.from({ length: 24 }, (_, index) => {
-  const angle = index * 2.399963229728653;
-  const radius = 9.5 + Math.sqrt(index / 23) * 24;
-  return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, radius: 1.8 + (index % 4) * 0.38 };
+
+
+
+
+
+
+
+
+// terrain config
+
+// craters config
+
+const craters = Array.from({ length: 20 }, (_, index) => {
+  const angle = index * 2.539963229728653; // idk why this number lol
+  const radius = 10 + Math.sqrt(index / 19) * 20;
+  return { x: Math.cos(angle) * radius, z: Math.sin(angle) * radius, radius: 2 + (index % 5) * 0.25 };
 });
 
 function getTerrainHeight(x, z) {
-  let height = Math.sin(x * 0.12 + Math.sin(z * 0.07)) * 0.28 + Math.cos(z * 0.16 - x * 0.08) * 0.18;
-  height += Math.sin((x + z) * 0.65) * 0.035;
+  let height = Math.sin(x * 0.12 + Math.sin(z * 0.7)) * 0.28 + Math.cos(z * 0.16 - x * 0.08) * 0.18;
+  height += Math.sin((x + z) * 0.5) * 0.275; // variations to the terrain
 
   for (const crater of craters) {
     const distance = Math.hypot(x - crater.x, z - crater.z);
     const bowl = Math.max(0, 1 - distance / crater.radius);
     const rim = Math.max(0, 1 - Math.abs(distance - crater.radius * 0.82) / (crater.radius * 0.18));
-    height -= bowl * 0.2;
-    height += rim * 0.08;
+    height -= bowl * 2.5; // depth of each crater
+    height += rim * 0.75; // height of rim 
   }
 
   return height;
 }
 
-const geometrySuelo = new THREE.PlaneGeometry(80, 80, 120, 120);
-const terrainPositions = geometrySuelo.attributes.position;
+// terrain geometry config
+
+const terrainGeometry = new THREE.PlaneGeometry(80, 80, 120, 120); // changes on the width, length of the terrain in general and each segment (80x80 with 120x120 segments)
+const terrainPositions = terrainGeometry.attributes.position;
 const terrainColors = [];
 const baseTerrainColor = new THREE.Color("#c8734e");
 
 for (let index = 0; index < terrainPositions.count; index += 1) {
   const x = terrainPositions.getX(index);
-  const z = -terrainPositions.getY(index);
+  const z = -terrainPositions.getY(index); // in order for Y and Z to map after rotating them
   terrainPositions.setZ(index, getTerrainHeight(x, z));
-  const grain = Math.sin(x * 3.71 + z * 2.31) * Math.cos(z * 4.93 - x * 1.17);
-  const colorVariation = 0.9 + grain * 0.08 + Math.sin(x * 0.17 + z * 0.11) * 0.06;
-  terrainColors.push(baseTerrainColor.r * colorVariation, baseTerrainColor.g * colorVariation, baseTerrainColor.b * colorVariation);
+  const grain = Math.sin(x * 3.75 + z * 2.5) * Math.cos(z * 5 - x * 1);
+  const colorVariation = 0.9 + grain * 0.1 + Math.sin(x * 0.1 + z * 0.1) * 0.05;
+  terrainColors.push(baseTerrainColor.r * colorVariation, baseTerrainColor.g * colorVariation, baseTerrainColor.b * colorVariation); // appending the three new float-colors to the array
 }
 
-geometrySuelo.setAttribute("color", new THREE.Float32BufferAttribute(terrainColors, 3));
-geometrySuelo.computeVertexNormals();
-const materialSuelo = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
-const suelo = new THREE.Mesh(geometrySuelo, materialSuelo);
-suelo.rotation.x = -Math.PI / 2;
-scene.add(suelo);
+terrainGeometry.setAttribute("color", new THREE.Float32BufferAttribute(terrainColors, 3));
+terrainGeometry.computeVertexNormals();
+const terrainMaterial = new THREE.MeshStandardMaterial({ 
+  vertexColors: true,
+  roughness: 1.2 
+});
+const terrain = new THREE.Mesh(terrainGeometry, terrainMaterial);
+terrain.rotation.x = -Math.PI / 2; // laying the vertical plane (y) onto the flat (x, z) ground
+scene.add(terrain);
 
-const rockGeometry = new THREE.IcosahedronGeometry(1, 0);
-const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
 
-for (let index = 0; index < 84; index += 1) {
-  const angle = index * 2.399963229728653;
-  const radius = 14 + Math.sqrt(index / 83) * 25;
+
+
+
+
+
+
+
+
+
+// rocks config
+
+const rockGeometry = new THREE.IcosahedronGeometry(1.75, 0); // size, roughnes? of the rocks
+const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({color}));
+
+for (let index = 0; index < 85; index += 1) { // with the "index <" value, change the amount of rocks created in the scene
+  const angle = index * 2.3;
+  const radius = 14 + Math.sqrt(index / 83) * 25; // do not change, special? formula for the rock positioning in the scene
   const x = Math.cos(angle) * radius;
   const z = Math.sin(angle) * radius;
-  const size = 0.16 + (index % 4) * 0.06;
+  const size = 0.15 + (index % 4) * 0.07; // change size of the rocks
   const rock = new THREE.Mesh(rockGeometry, rockMaterials[index % rockMaterials.length]);
-  rock.scale.set(size, size * (0.65 + (index % 3) * 0.12), size * (0.8 + (index % 2) * 0.2));
+  // do not change the following config ! (scale config)
+  rock.scale.set(size, size * (0.7 + (index % 3) * 0.1), size * (0.75 + (index % 2) * 0.2));
   rock.position.set(x, getTerrainHeight(x, z) + size * 0.35, z);
-  rock.rotation.set(index * 0.31, angle, index * 0.17);
-  scene.add(rock);
+  rock.rotation.set(index * 0.3, angle, index * 0.15);
+
+  scene.add(rock); // adding the rocks to the scene
 }
+
+
+
+
+
+
+
+
+
+
+// rendering the scene
 
 function animate() {
   requestAnimationFrame(animate);
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); // runs the scene through the camera into the web page
 }
 animate();
+
+// dimensions change config
 
 window.addEventListener('resize', () => {
   frameFigures();
