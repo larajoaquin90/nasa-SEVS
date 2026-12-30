@@ -58,7 +58,9 @@ scene.add(directionalLight); // adding it to the scene
 
 
 
+// leaving all this on commet for now (taking out the original dome?)
 
+/*
 
 // larger dome config
 
@@ -105,8 +107,7 @@ scene.add(Domo4);
 Domo4.position.x = 4.8;
 Domo4.position.z = -2.8;
 
-
-
+*/
 
 
 
@@ -310,8 +311,25 @@ antennaCircle.position.set(-0.45, 3.95, 0);
 marsHouse.add(antennaCircle);
 
 // marsHouse position config
-marsHouse.position.set(9, 0, -6.5);
+marsHouse.position.set(9, 0, -9);
+marsHouse.rotation.y = -Math.PI / 1.35;
 scene.add(marsHouse);
+
+// creation of marsHouse2
+
+const marsHouse2 = marsHouse.clone();
+marsHouse2.position.set(10.5, 0.01, -6);
+marsHouse2.rotation.y = -Math.PI / 2.75;
+marsHouse2.scale.setScalar(0.5);
+scene.add(marsHouse2);
+
+// creation of marsHouse3
+
+const marsHouse3 = marsHouse.clone();
+marsHouse3.position.set(6.25, 0.01, -11);
+marsHouse3.rotation.y = -Math.PI / 7.75;
+marsHouse3.scale.setScalar(0.5);
+scene.add(marsHouse3);
 
 
 
@@ -441,7 +459,7 @@ function frameFigures() {
   let closestDistance = figureBounds.getBoundingSphere(new THREE.Sphere()).radius + 1; // +1 for margin to avoid clipping
   let farthestDistance = closestDistance * 20; // +20 for margin to avoid clipping
 
-  for (let iteration = 0; iteration < 24; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
+  for (let iteration = 0; iteration < 7; iteration += 1) { // the iteration largest-numbers controls the zoom (it can be updated or changed in another way though)
     const distance = (closestDistance + farthestDistance) / 2;
     camera.position.copy(figureCenter).addScaledVector(cameraDirection, distance);
     camera.lookAt(figureCenter);
