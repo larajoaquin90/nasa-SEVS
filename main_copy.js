@@ -502,55 +502,80 @@ function getTerrainHeight(x, z) {
   return height;
 }
 
-
-
-
-
-
 // terrain geometry config
 
-const terrainGeometry = new THREE.PlaneGeometry(80, 80, 120, 120);
+const terrainGeometry = new THREE.PlaneGeometry(80, 80, 120, 120); // changes on the width, length of the terrain in general and each segment (80x80 with 120x120 segments)
 const terrainPositions = terrainGeometry.attributes.position;
 const terrainColors = [];
 const baseTerrainColor = new THREE.Color("#c8734e");
 
 for (let index = 0; index < terrainPositions.count; index += 1) {
   const x = terrainPositions.getX(index);
-  const z = -terrainPositions.getY(index);
+  const z = -terrainPositions.getY(index); // in order for Y and Z to map after rotating them
   terrainPositions.setZ(index, getTerrainHeight(x, z));
-  const grain = Math.sin(x * 3.71 + z * 2.31) * Math.cos(z * 4.93 - x * 1.17);
-  const colorVariation = 0.9 + grain * 0.08 + Math.sin(x * 0.17 + z * 0.11) * 0.06;
-  terrainColors.push(baseTerrainColor.r * colorVariation, baseTerrainColor.g * colorVariation, baseTerrainColor.b * colorVariation);
+  const grain = Math.sin(x * 3.75 + z * 2.5) * Math.cos(z * 5 - x * 1);
+  const colorVariation = 0.9 + grain * 0.1 + Math.sin(x * 0.1 + z * 0.1) * 0.05;
+  terrainColors.push(baseTerrainColor.r * colorVariation, baseTerrainColor.g * colorVariation, baseTerrainColor.b * colorVariation); // appending the three new float-colors to the array
 }
 
 terrainGeometry.setAttribute("color", new THREE.Float32BufferAttribute(terrainColors, 3));
 terrainGeometry.computeVertexNormals();
-const materialTerrain = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
-const terrain = new THREE.Mesh(terrainGeometry, materialTerrain);
-terrain.rotation.x = -Math.PI / 2;
+const terrainMaterial = new THREE.MeshStandardMaterial({ 
+  vertexColors: true,
+  roughness: 1.2 
+});
+const terrain = new THREE.Mesh(terrainGeometry, terrainMaterial);
+terrain.rotation.x = -Math.PI / 2; // laying the vertical plane (y) onto the flat (x, z) ground
 scene.add(terrain);
 
-const rockGeometry = new THREE.IcosahedronGeometry(1, 0);
-const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1 }));
 
-for (let index = 0; index < 84; index += 1) {
-  const angle = index * 2.399963229728653;
-  const radius = 14 + Math.sqrt(index / 83) * 25;
+
+
+
+
+
+
+
+
+
+// rocks config
+
+const rockGeometry = new THREE.IcosahedronGeometry(1.75, 0); // size, roughnes? of the rocks
+const rockMaterials = ["#6f3a2b", "#82432f", "#965038"].map((color) => new THREE.MeshStandardMaterial({color}));
+
+for (let index = 0; index < 85; index += 1) { // with the "index <" value, change the amount of rocks created in the scene
+  const angle = index * 2.3;
+  const radius = 14 + Math.sqrt(index / 83) * 25; // do not change, special? formula for the rock positioning in the scene
   const x = Math.cos(angle) * radius;
   const z = Math.sin(angle) * radius;
-  const size = 0.16 + (index % 4) * 0.06;
+  const size = 0.15 + (index % 4) * 0.07; // change size of the rocks
   const rock = new THREE.Mesh(rockGeometry, rockMaterials[index % rockMaterials.length]);
-  rock.scale.set(size, size * (0.65 + (index % 3) * 0.12), size * (0.8 + (index % 2) * 0.2));
+  // do not change the following config ! (scale config)
+  rock.scale.set(size, size * (0.7 + (index % 3) * 0.1), size * (0.75 + (index % 2) * 0.2));
   rock.position.set(x, getTerrainHeight(x, z) + size * 0.35, z);
-  rock.rotation.set(index * 0.31, angle, index * 0.17);
-  scene.add(rock);
+  rock.rotation.set(index * 0.3, angle, index * 0.15);
+
+  scene.add(rock); // adding the rocks to the scene
 }
+
+
+
+
+
+
+
+
+
+
+// rendering the scene
 
 function animate() {
   requestAnimationFrame(animate);
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); // runs the scene through the camera into the web page
 }
 animate();
+
+// dimensions change config
 
 window.addEventListener('resize', () => {
   frameFigures();
